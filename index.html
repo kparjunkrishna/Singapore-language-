@@ -1,0 +1,417 @@
+?<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Official Languages of Singapore: Dark Mode Interactive Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #f3f4f6;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 450px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .lang-btn.active {
+            background-color: #ef4444;
+            color: white;
+            border-color: #ef4444;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.4);
+        }
+        .nav-link.active {
+            color: #ef4444;
+            border-bottom: 2px solid #ef4444;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Custom scrollbar for dark mode */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ef4444;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-red-900 selection:text-white">
+
+    <!-- Chosen Palette: Midnight Black with High-Contrast White and Singapore Red -->
+    <!-- Application Structure Plan: Maintaining the thematic dashboard approach (Overview, Exploration, Data, Policy). This structure remains the most intuitive for a report-style SPA. The dark theme enhances the visual hierarchy of the data visualizations and accentuates the red highlights associated with the Singapore identity. -->
+    <!-- Visualization & Content Choices: 
+         1. Overview: Dark text block -> Goal: Inform -> Justification: High readability on black background using Slate-100.
+         2. Language Roles: Dark Navigation Tabs -> Goal: Organize/Inform -> Viz: Interactive buttons with glowing active states.
+         3. Home Language Trends: Line Chart -> Goal: Compare/Change -> Viz: Chart.js Line Graph with adjusted light-colored grid lines.
+         4. Literacy Rates: Doughnut Chart -> Goal: Inform -> Viz: Chart.js Doughnut with high-contrast segments.
+         5. Policy Framework: Glassmorphism Cards -> Goal: Organize -> Viz: Semi-transparent dark cards for modern UI depth. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="fixed top-0 w-full bg-black/80 backdrop-blur-md border-b border-white/10 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="font-bold text-xl tracking-tight text-white">&#127480;&#127468; SG Lang<span class="text-red-500">Scape</span></span>
+                </div>
+                <div class="hidden sm:ml-6 sm:flex sm:space-x-8 items-center" id="nav-menu">
+                    <a href="#overview" class="nav-link active text-gray-400 hover:text-white px-1 py-2 text-sm font-medium transition-colors">Overview</a>
+                    <a href="#exploration" class="nav-link text-gray-400 hover:text-white px-1 py-2 text-sm font-medium transition-colors">The 4 Languages</a>
+                    <a href="#data" class="nav-link text-gray-400 hover:text-white px-1 py-2 text-sm font-medium transition-colors">Demographics</a>
+                    <a href="#policy" class="nav-link text-gray-400 hover:text-white px-1 py-2 text-sm font-medium transition-colors">Bilingual Policy</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+
+        <section id="overview" class="scroll-mt-24">
+            <div class="text-center max-w-3xl mx-auto">
+                <h1 class="text-4xl sm:text-6xl font-extrabold text-white tracking-tight mb-6">
+                    A Tapestry of Voices: <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-orange-400">Singapore's Official Languages</span>
+                </h1>
+                <p class="text-lg text-slate-400 leading-relaxed mb-8">
+                    An interactive investigation into the linguistic DNA of the Lion City. Explore the constitutional roles of its four official tongues, track the data behind shifting domestic usage, and understand the policy pillars of a bilingual nation.
+                </p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+                    <div class="bg-white/5 p-5 rounded-2xl border border-white/10 flex flex-col items-center justify-center backdrop-blur-sm">
+                        <span class="text-3xl mb-2">&#128214;</span>
+                        <span class="font-semibold text-white">English</span>
+                        <span class="text-[10px] uppercase tracking-widest text-slate-500 mt-1">Lingua Franca</span>
+                    </div>
+                    <div class="bg-white/5 p-5 rounded-2xl border border-white/10 flex flex-col items-center justify-center backdrop-blur-sm">
+                        <span class="text-3xl mb-2">&#127802;</span>
+                        <span class="font-semibold text-white">Malay</span>
+                        <span class="text-[10px] uppercase tracking-widest text-slate-500 mt-1">National Language</span>
+                    </div>
+                    <div class="bg-white/5 p-5 rounded-2xl border border-white/10 flex flex-col items-center justify-center backdrop-blur-sm">
+                        <span class="text-3xl mb-2">&#128396;</span>
+                        <span class="font-semibold text-white">Mandarin</span>
+                        <span class="text-[10px] uppercase tracking-widest text-slate-500 mt-1">Official Language</span>
+                    </div>
+                    <div class="bg-white/5 p-5 rounded-2xl border border-white/10 flex flex-col items-center justify-center backdrop-blur-sm">
+                        <span class="text-3xl mb-2">&#127983;</span>
+                        <span class="font-semibold text-white">Tamil</span>
+                        <span class="text-[10px] uppercase tracking-widest text-slate-500 mt-1">Official Language</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="exploration" class="scroll-mt-24">
+            <div class="mb-8 border-b border-white/10 pb-4">
+                <h2 class="text-3xl font-bold text-white">Exploring the Four Languages</h2>
+                <p class="mt-2 text-slate-400">
+                    Select a language to reveal its specific historical context and unique role within Singapore's social and legal framework.
+                </p>
+            </div>
+
+            <div class="bg-white/5 rounded-3xl border border-white/10 overflow-hidden flex flex-col md:flex-row">
+                <div class="md:w-1/3 bg-black/40 p-6 border-r border-white/10">
+                    <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Focus View</h3>
+                    <div class="space-y-3 flex flex-col" id="lang-buttons">
+                        <button data-lang="english" class="lang-btn active text-left px-4 py-3 rounded-xl border border-white/10 font-medium transition-all">English</button>
+                        <button data-lang="malay" class="lang-btn text-left px-4 py-3 rounded-xl border border-white/10 bg-black/20 text-slate-400 font-medium transition-all hover:bg-white/5">Malay</button>
+                        <button data-lang="mandarin" class="lang-btn text-left px-4 py-3 rounded-xl border border-white/10 bg-black/20 text-slate-400 font-medium transition-all hover:bg-white/5">Mandarin</button>
+                        <button data-lang="tamil" class="lang-btn text-left px-4 py-3 rounded-xl border border-white/10 bg-black/20 text-slate-400 font-medium transition-all hover:bg-white/5">Tamil</button>
+                    </div>
+                </div>
+                <div class="md:w-2/3 p-10 flex flex-col justify-center min-h-[350px]">
+                    <div id="lang-content" class="transition-opacity duration-300">
+                        <div class="inline-block px-3 py-1 rounded-full bg-red-500/20 text-red-400 text-xs font-bold uppercase tracking-wider mb-4 border border-red-500/30" id="display-role">Lingua Franca & Working Language</div>
+                        <h3 class="text-4xl font-bold text-white mb-6" id="display-title">English</h3>
+                        <p class="text-slate-300 leading-relaxed text-lg lg:text-xl font-light" id="display-desc">
+                            English is the primary language of instruction in schools and the main language used in business, government, and law. It acts as a neutral lingua franca that bridges the communication gap between Singapore's diverse ethnic groups. The local colloquial variant, known as "Singlish", is widely spoken in informal settings.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="data" class="scroll-mt-24">
+            <div class="mb-8 border-b border-white/10 pb-4">
+                <h2 class="text-3xl font-bold text-white">Demographics & Trends</h2>
+                <p class="mt-2 text-slate-400">
+                    Visualizing the generational shift in language usage. Data highlights the increasing adoption of English as the primary home language over the past two decades.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <div class="lg:col-span-2 bg-white/5 p-8 rounded-3xl border border-white/10 shadow-2xl">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-white">Language Spoken Frequently at Home</h3>
+                        <p class="text-sm text-slate-500">Tracking major resident population shifts (2000–2020).</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trendChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/10 flex flex-col shadow-2xl">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-white">Bilingual Literacy</h3>
+                        <p class="text-sm text-slate-500">Resident population aged 15+ (2020).</p>
+                    </div>
+                    <div class="chart-container flex-grow flex items-center justify-center" style="height: 250px;">
+                        <canvas id="literacyChart"></canvas>
+                    </div>
+                    <div class="mt-6 pt-6 border-t border-white/10">
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            <span class="text-red-400 font-bold italic">Insight:</span> Over <span class="text-white font-bold">74%</span> of Singaporeans are literate in at least two official languages, a direct outcome of the mandatory bilingual education policy.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="policy" class="scroll-mt-24">
+             <div class="mb-8 border-b border-white/10 pb-4">
+                <h2 class="text-3xl font-bold text-white">Bilingual Policy Architecture</h2>
+                <p class="mt-2 text-slate-400">
+                    Understanding the strategic intent of Singapore's educational system, which mandatorily pairs English with a community-based "Mother Tongue".
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="group bg-white/5 p-8 rounded-3xl border border-white/10 hover:border-red-500/50 hover:bg-white/[0.08] transition-all">
+                    <div class="text-4xl mb-6 opacity-80 group-hover:opacity-100 transition-opacity">&#127758;</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Global Utility</h3>
+                    <p class="text-slate-400 font-light leading-relaxed">
+                        English allows Singapore to operate as a global hub for finance and technology, providing a universal tool for international competitiveness and scientific advancement.
+                    </p>
+                </div>
+                
+                <div class="group bg-white/5 p-8 rounded-3xl border border-white/10 hover:border-red-500/50 hover:bg-white/[0.08] transition-all">
+                    <div class="text-4xl mb-6 opacity-80 group-hover:opacity-100 transition-opacity">&#127963;</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Cultural Anchor</h3>
+                    <p class="text-slate-400 font-light leading-relaxed">
+                        Mandarin, Malay, and Tamil are taught to anchor citizens to their cultural heritage, ensuring that language serves as a vessel for traditional values and intergenerational identity.
+                    </p>
+                </div>
+
+                <div class="group bg-white/5 p-8 rounded-3xl border border-white/10 hover:border-red-500/50 hover:bg-white/[0.08] transition-all">
+                    <div class="text-4xl mb-6 opacity-80 group-hover:opacity-100 transition-opacity">&#129309;</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Racial Equality</h3>
+                    <p class="text-slate-400 font-light leading-relaxed">
+                        By using English as the common medium, no single ethnic group's language is favored in public administration, fostering a sense of shared citizenship and multiracial harmony.
+                    </p>
+                </div>
+
+                <div class="group bg-white/5 p-8 rounded-3xl border border-white/10 hover:border-red-500/50 hover:bg-white/[0.08] transition-all">
+                    <div class="text-4xl mb-6 opacity-80 group-hover:opacity-100 transition-opacity">&#128200;</div>
+                    <h3 class="text-xl font-bold text-white mb-3">Policy Evolution</h3>
+                    <p class="text-slate-400 font-light leading-relaxed">
+                        As English becomes the dominant home language, the policy adapts with new pedagogies to keep Mother Tongue languages relevant for younger generations in a digital world.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-black border-t border-white/10 py-12 text-center">
+        <div class="max-w-6xl mx-auto px-4">
+            <p class="text-slate-500 text-sm font-medium tracking-widest uppercase">Singapore Language Data Report</p>
+            <p class="text-slate-600 text-xs mt-4">Calculated based on Singapore Department of Statistics (Census 2000-2020).</p>
+            <div class="mt-8 flex justify-center space-x-4 grayscale opacity-50">
+                <span class="text-2xl">&#127480;&#127468;</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const languageDatabase = {
+            english: {
+                title: "English",
+                role: "Lingua Franca & Working Language",
+                desc: "English is the primary language of instruction in schools and the main language used in business, government, and law. It acts as a neutral lingua franca that bridges the communication gap between Singapore's diverse ethnic groups. The local colloquial variant, known as 'Singlish', is widely spoken in informal settings."
+            },
+            malay: {
+                title: "Malay (Bahasa Melayu)",
+                role: "National Language",
+                desc: "Historically the lingua franca of the region, Malay holds a special constitutional status as the National Language of Singapore. This honors the indigenous heritage of the island. The national anthem, military commands, and many national honors are strictly in Malay."
+            },
+            mandarin: {
+                title: "Mandarin (Huayu)",
+                role: "Official Language (Chinese Community)",
+                desc: "Mandarin serves as the official mother tongue for the ethnically Chinese population. The government promoted Mandarin to unify the Chinese community, which historically spoke various dialects. It remains a key bridge to the wider Chinese-speaking world."
+            },
+            tamil: {
+                title: "Tamil",
+                role: "Official Language (Indian Community)",
+                desc: "Tamil is the designated official language representing the Indian community. It is the language taught in public schools as a mother tongue for students of South Indian descent and is used in official government communication and broadcasts."
+            }
+        };
+
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const displayTitle = document.getElementById('display-title');
+        const displayRole = document.getElementById('display-role');
+        const displayDesc = document.getElementById('display-desc');
+        const langContent = document.getElementById('lang-content');
+
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                langButtons.forEach(b => {
+                    b.classList.remove('active', 'bg-red-500', 'text-white');
+                    b.classList.add('bg-black/20', 'text-slate-400');
+                });
+                
+                const target = e.target;
+                target.classList.add('active');
+                target.classList.remove('bg-black/20', 'text-slate-400');
+
+                const langKey = target.getAttribute('data-lang');
+                const data = languageDatabase[langKey];
+
+                langContent.style.opacity = 0;
+                
+                setTimeout(() => {
+                    displayTitle.textContent = data.title;
+                    displayRole.textContent = data.role;
+                    displayDesc.textContent = data.desc;
+                    langContent.style.opacity = 1;
+                }, 200);
+            });
+        });
+
+        // Navigation Highlight
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.remove("active", "text-red-500", "border-red-500", "border-b-2");
+                link.classList.add("text-gray-400");
+                if (link.getAttribute("href").includes(current)) {
+                    link.classList.add("active", "text-red-500", "border-red-500", "border-b-2");
+                    link.classList.remove("text-gray-400");
+                }
+            });
+        });
+
+        // Chart.js - Dark Mode Styling
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+
+        const ctxTrend = document.getElementById('trendChart').getContext('2d');
+        new Chart(ctxTrend, {
+            type: 'line',
+            data: {
+                labels: ['2000', '2010', '2020'],
+                datasets: [
+                    {
+                        label: 'English',
+                        data: [23.0, 32.3, 48.3],
+                        borderColor: '#ef4444',
+                        backgroundColor: '#ef4444',
+                        tension: 0.4,
+                        borderWidth: 4,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#ef4444',
+                        pointRadius: 6
+                    },
+                    {
+                        label: 'Mandarin',
+                        data: [35.0, 35.6, 29.9],
+                        borderColor: '#3b82f6',
+                        backgroundColor: '#3b82f6',
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointRadius: 4
+                    },
+                    {
+                        label: 'Malay',
+                        data: [14.1, 12.2, 9.2],
+                        borderColor: '#10b981',
+                        backgroundColor: '#10b981',
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 20, color: '#f3f4f6', usePointStyle: true }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 60,
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#64748b' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#f3f4f6' }
+                    }
+                }
+            }
+        });
+
+        const ctxLit = document.getElementById('literacyChart').getContext('2d');
+        new Chart(ctxLit, {
+            type: 'doughnut',
+            data: {
+                labels: ['Bilingual', 'Monolingual', 'Others'],
+                datasets: [{
+                    data: [74.3, 23.0, 2.7],
+                    backgroundColor: [
+                        '#ef4444',
+                        '#374151',
+                        '#111827'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '75%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#f3f4f6', boxWidth: 10, padding: 10 }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
